@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+    <title>TODO supply a title</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <h2>Sipariş Listesimiş</h2>
+    <ul id="siparisList">
+        <!--gelen siparişler burda listelenecek. 
+        (ul yerine html table da kullanılabilir veya div)-->
+    </ul>
+<script>
+    const socket = new WebSocket("ws://localhost:8080/WebSocketApp/siparis");
+    socket.onopen = function () {
+        console.log("Bağlantı sağlandı.");
+    };
+    socket.onerror = function () {
+        console.log("Bağlantı hatası oluştu.");
+    };
+    socket.onclose = function () {
+        console.log("Bağlantı kapandı.");
+    };
+    //Sunucudan gelen mesajı alan metot
+    socket.onmessage = function (e) {
+        console.log(e.data);
+        const siparis = JSON.parse(e.data);//Json olarak gelmişse parse et
+        
+        //Siparişler tablo olarak gösterilecekse html table eklenebilir.
+        //ul li kullanarak madde listesi olarak ekle:
+        const ul = document.getElementById("siparisList");
+        const li = document.createElement("li");
+        li.textContent = "Masa No:" + siparis.masaNo + " Ürünler:" + siparis.urun+" Tarih:"+siparis.tarih;
+        ul.appendChild(li);
+    };
+
+</script>
+
+</body>
+</html>

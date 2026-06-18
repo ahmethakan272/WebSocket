@@ -1,0 +1,4 @@
+com\mycompany\websocketapp\JakartaRestConfiguration.class
+com\mycompany\websocket\SiparisEndpoint.class
+com\mycompany\websocket\ChatEndpoint.class
+com\mycompany\websocketapp\resources\JakartaEE10Resource.class

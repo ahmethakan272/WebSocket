@@ -1,0 +1,3 @@
+com\mycompany\websockettest\resources\JakartaEE10Resource.class
+com\mycompany\websockettest\JakartaRestConfiguration.class
+com\mycompany\websocket\ChatServer.class

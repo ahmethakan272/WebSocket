@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Start Page</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+    <body>
+        <h1>Web Socket Uygulaması</h1>
+        <input type="text" id="txtMesaj">
+        <button onclick="mesajGonder()">Gönder</button>
+        <ul id="messageList">
+            
+        </ul>
+    
+        <script>
+            const socket=new WebSocket("ws://localhost:8080/WebSocketTest/chat");
+            socket.onopen=function(){
+                console.log("Sunucu bağlantısı açıldı.");
+            };
+            socket.onclose=function(){
+                console.log("Sunucu bağlantısı kapandı.");
+            };
+            socket.onerror=function(){
+                console.log("Hata oluştu.");
+            };
+            socket.onmessage=function(e){
+                console.log("Sunucu:"+e.data);
+                const li = document.createElement("li");
+                li.textContent = e.data;
+                document.getElementById("messageList").appendChild(li);
+            };
+            
+            function mesajGonder(){
+                const mesaj=document.getElementById("txtMesaj").value;
+                socket.send(mesaj);
+                console.log("Mesaj gönderildi.");
+                li.textContent=e.data;
+            }
+            
+        </script>
+        
+    </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+<head>
+    <title>TODO supply a title</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <h2>Sipariş Ekranı</h2>
+    Masa no: <input type="text" id="masaNo">
+    <br>
+    Ürün seçiniz:
+    <select id="urunAdi">
+        <option value="Çay">Çay</option>
+        <option value="Kahve">Kahve</option>
+        <option value="Pizza">Pizza</option>
+        <option value="Tost">Tost</option>
+    </select>
+    <br>
+    <button onclick="siparisGonder()">Gönder</button>
+
+    <script>
+        const socket = new WebSocket("ws://localhost:8080/WebSocketApp/siparis");
+        socket.onopen = function () {
+            console.log("Bağlantı sağlandı.");
+        };
+        socket.onerror = function () {
+            console.log("Bağlantı hatası oluştu.");
+        };
+        socket.onclose = function () {
+            console.log("Bağlantı kapandı.");
+        };
+
+        socket.onmessage = function (e) {
+            console.log(e.data);
+
+        };
+
+        function siparisGonder() {
+            const masaNo = document.getElementById("masaNo").value;
+            if(masaNo===""){
+                alert("Lütfen Masa numaranızı giriniz!");
+                return;
+            }
+            const urunAdi = document.getElementById("urunAdi").value;
+            const tarih = new Date().toLocaleString();
+            const urunBilgi = {
+                "masaNo": masaNo,
+                "urun": urunAdi,
+                "tarih": tarih
+            };
+
+            //socket.send(masaNo+"-"+urunAdi);
+            socket.send(JSON.stringify(urunBilgi));
+            alert("Siparişiniz alındı.");
+        }
+
+    </script>
+</body>
+</html>
